@@ -1,0 +1,402 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title C&#x1EEC;A H&Agrave;NG &Dstrok;I&#x1EC6;N THO&#x1EA0;I - H&#x1EC7; th&#x1ED1;ng qu&#x1EA3;n l&yacute; c&#x1EED;a h&agrave;ng &dstrok;i&#x1EC7;n tho&#x1EA1;i
+  link(rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css')
+  link(rel='stylesheet' href='/public/admin/styles/style.css')
+  link(rel='stylesheet' href='/public/admin/styles/responsive.css')
+.sidebar
+  .sidebar-header
+    h2
+      i.fas.fa-mobile-alt
+      |  C&#x1EED;a H&agrave;ng &Dstrok;i&#x1EC7;n Tho&#x1EA1;i
+  .sidebar-menu
+    ul
+      li
+        a.active(href='#' data-page='dashboard')
+          i.fas.fa-home
+          span
+            | Trang
+            | ch&#x1EE7;
+      li
+        a(href='#' data-page='products')
+          i.fas.fa-box
+          span S&#x1EA3;n ph&#x1EA9;m
+      li
+        a(href='#' data-page='orders')
+          i.fas.fa-shopping-cart
+          span &Dstrok;&#x1A1;n h&agrave;ng
+      li
+        a(href='#' data-page='customers')
+          i.fas.fa-users
+          span Kh&aacute;ch h&agrave;ng
+      li
+        a(href='#' data-page='employees')
+          i.fas.fa-user-tie
+          span Nh&acirc;n vi&ecirc;n
+      li
+        a(href='#' data-page='reports')
+          i.fas.fa-chart-bar
+          span B&aacute;o c&aacute;o
+      li
+        a(href='#' data-page='settings')
+          i.fas.fa-cog
+          span C&agrave;i &dstrok;&#x1EB7;t
+.main-content
+  // Header
+  .header
+    .header-left
+      button#menuToggle.menu-toggle
+        i.fas.fa-bars
+      h1 Qu&#x1EA3;n l&yacute; c&#x1EED;a h&agrave;ng &dstrok;i&#x1EC7;n tho&#x1EA1;i
+    .header-right
+      .user-info
+        .user-avatar AD
+        .user-details
+          .user-name Admin
+          .user-role Qu&#x1EA3;n tr&#x1ECB; vi&ecirc;n
+      button.btn.btn-primary(onclick="window.location.href='login.html'")
+        i.fas.fa-sign-out-alt
+        |  &Dstrok;&abreve;ng xu&#x1EA5;t
+  // Content
+  .content
+    // Dashboard Page
+    #dashboard.page.active
+      .page-title
+        h2 Trang ch&#x1EE7;
+        .date-filter
+          select.form-control(style='width: 200px;')
+            option H&ocirc;m nay
+            option Tu&#x1EA7;n n&agrave;y
+            option Th&aacute;ng n&agrave;y
+            option N&abreve;m nay
+      .cards
+        .card
+          .card-header
+            .card-icon.primary
+              i.fas.fa-shopping-cart
+            div
+              .card-title T&#x1ED5;ng &dstrok;&#x1A1;n h&agrave;ng
+              .card-value 128
+          .card-footer
+            span.success
+              i.fas.fa-arrow-up
+              |  12%
+            |  so v&#x1EDB;i th&aacute;ng tr&#x1B0;&#x1EDB;c
+        .card
+          .card-header
+            .card-icon.success
+              i.fas.fa-dollar-sign
+            div
+              .card-title Doanh thu
+              .card-value 25.8M
+          .card-footer
+            span.success
+              i.fas.fa-arrow-up
+              |  8%
+            |  so v&#x1EDB;i th&aacute;ng tr&#x1B0;&#x1EDB;c
+        .card
+          .card-header
+            .card-icon.warning
+              i.fas.fa-box
+            div
+              .card-title S&#x1EA3;n ph&#x1EA9;m
+              .card-value 56
+          .card-footer
+            span.danger
+              i.fas.fa-arrow-down
+              |  3%
+            |  so v&#x1EDB;i th&aacute;ng tr&#x1B0;&#x1EDB;c
+        .card
+          .card-header
+            .card-icon.danger
+              i.fas.fa-users
+            div
+              .card-title Kh&aacute;ch h&agrave;ng
+              .card-value 1,248
+          .card-footer
+            span.success
+              i.fas.fa-arrow-up
+              |  15%
+            |  so v&#x1EDB;i th&aacute;ng tr&#x1B0;&#x1EDB;c
+      .table-container
+        .table-header
+          h3 &Dstrok;&#x1A1;n h&agrave;ng g&#x1EA7;n &dstrok;&acirc;y
+          .search-box
+            i.fas.fa-search
+            input(type='text' placeholder='Tìm kiếm đơn hàng...')
+        table
+          thead
+            tr
+              th M&atilde; &dstrok;&#x1A1;n
+              th Kh&aacute;ch h&agrave;ng
+              th S&#x1EA3;n ph&#x1EA9;m
+              th Ng&agrave;y &dstrok;&#x1EB7;t
+              th T&#x1ED5;ng ti&#x1EC1;n
+              th Tr&#x1EA1;ng th&aacute;i
+              th Thao t&aacute;c
+          tbody#recentOrdersTable
+            // Orders will be loaded by JavaScript
+    // Products Page
+    #products.page
+      .page-title
+        h2 Qu&#x1EA3;n l&yacute; s&#x1EA3;n ph&#x1EA9;m
+        button#addProductBtn.btn.btn-primary
+          i.fas.fa-plus
+          |  Th&ecirc;m s&#x1EA3;n
+          |                         ph&#x1EA9;m
+      .table-container
+        .table-header
+          h3 Danh s&aacute;ch s&#x1EA3;n ph&#x1EA9;m
+          .search-box
+            i.fas.fa-search
+            input#productSearch(type='text' placeholder='Tìm kiếm sản phẩm...')
+        table
+          thead
+            tr
+              th M&atilde; SP
+              th T&ecirc;n s&#x1EA3;n ph&#x1EA9;m
+              th Danh m&#x1EE5;c
+              th Gi&aacute;
+              th T&#x1ED3;n kho
+              th Tr&#x1EA1;ng th&aacute;i
+              th Thao t&aacute;c
+          tbody#productsTable
+            // Products will be loaded by JavaScript
+    // Orders Page
+    #orders.page
+      .page-title
+        h2 Qu&#x1EA3;n l&yacute; &dstrok;&#x1A1;n h&agrave;ng
+        button#addOrderBtn.btn.btn-primary
+          i.fas.fa-plus
+          |  T&#x1EA1;o &dstrok;&#x1A1;n h&agrave;ng
+      .table-container
+        .table-header
+          h3 Danh s&aacute;ch &dstrok;&#x1A1;n h&agrave;ng
+          .search-box
+            i.fas.fa-search
+            input#orderSearch(type='text' placeholder='Tìm kiếm đơn hàng...')
+        table
+          thead
+            tr
+              th M&atilde; &dstrok;&#x1A1;n
+              th Kh&aacute;ch h&agrave;ng
+              th Ng&agrave;y &dstrok;&#x1EB7;t
+              th T&#x1ED5;ng ti&#x1EC1;n
+              th Tr&#x1EA1;ng th&aacute;i
+              th Thao t&aacute;c
+          tbody#ordersTable
+            // Orders will be loaded by JavaScript
+    // Customers Page
+    #customers.page
+      .page-title
+        h2 Qu&#x1EA3;n l&yacute; kh&aacute;ch h&agrave;ng
+        button#addCustomerBtn.btn.btn-primary
+          i.fas.fa-plus
+          |  Th&ecirc;m kh&aacute;ch
+          |                         h&agrave;ng
+      .table-container
+        .table-header
+          h3 Danh s&aacute;ch kh&aacute;ch h&agrave;ng
+          .search-box
+            i.fas.fa-search
+            input#customerSearch(type='text' placeholder='Tìm kiếm khách hàng...')
+        table
+          thead
+            tr
+              th M&atilde; KH
+              th H&#x1ECD; t&ecirc;n
+              th Email
+              th S&#x1ED1; &dstrok;i&#x1EC7;n tho&#x1EA1;i
+              th &Dstrok;&#x1ECB;a ch&#x1EC9;
+              th Thao t&aacute;c
+          tbody#customersTable
+            // Customers will be loaded by JavaScript
+    // Employees Page
+    #employees.page
+      .page-title
+        h2 Qu&#x1EA3;n l&yacute; nh&acirc;n vi&ecirc;n
+        button#addEmployeeBtn.btn.btn-primary
+          i.fas.fa-plus
+          |  Th&ecirc;m nh&acirc;n
+          |                         vi&ecirc;n
+      .table-container
+        .table-header
+          h3 Danh s&aacute;ch nh&acirc;n vi&ecirc;n
+          .search-box
+            i.fas.fa-search
+            input#employeeSearch(type='text' placeholder='Tìm kiếm nhân viên...')
+        table
+          thead
+            tr
+              th M&atilde; NV
+              th H&#x1ECD; t&ecirc;n
+              th Email
+              th S&#x1ED1; &dstrok;i&#x1EC7;n tho&#x1EA1;i
+              th Ch&#x1EE9;c v&#x1EE5;
+              th Tr&#x1EA1;ng th&aacute;i
+              th Thao t&aacute;c
+          tbody#employeesTable
+            // Employees will be loaded by JavaScript
+    // Reports Page
+    #reports.page
+      .page-title
+        h2 B&aacute;o c&aacute;o &amp; Th&#x1ED1;ng k&ecirc;
+        button.btn.btn-primary
+          i.fas.fa-download
+          |  Xu&#x1EA5;t b&aacute;o c&aacute;o
+      .cards
+        .card
+          .card-header
+            .card-icon.primary
+              i.fas.fa-chart-line
+            div
+              .card-title Doanh thu th&aacute;ng
+              .card-value 25.8M
+          .card-footer
+            span.success
+              i.fas.fa-arrow-up
+              |  8%
+            |  so v&#x1EDB;i th&aacute;ng tr&#x1B0;&#x1EDB;c
+        .card
+          .card-header
+            .card-icon.success
+              i.fas.fa-shopping-cart
+            div
+              .card-title &Dstrok;&#x1A1;n h&agrave;ng th&aacute;ng
+              .card-value 128
+          .card-footer
+            span.success
+              i.fas.fa-arrow-up
+              |  12%
+            |  so v&#x1EDB;i th&aacute;ng tr&#x1B0;&#x1EDB;c
+        .card
+          .card-header
+            .card-icon.warning
+              i.fas.fa-box
+            div
+              .card-title S&#x1EA3;n ph&#x1EA9;m b&aacute;n ch&#x1EA1;y
+              .card-value iPhone 14
+          .card-footer
+            | &Dstrok;&atilde; b&aacute;n 45 s&#x1EA3;n ph&#x1EA9;m
+        .card
+          .card-header
+            .card-icon.danger
+              i.fas.fa-users
+            div
+              .card-title Kh&aacute;ch h&agrave;ng m&#x1EDB;i
+              .card-value 42
+          .card-footer
+            span.success
+              i.fas.fa-arrow-up
+              |  15%
+            |  so v&#x1EDB;i th&aacute;ng tr&#x1B0;&#x1EDB;c
+      .form-container
+        h3 Bi&#x1EC3;u &dstrok;&#x1ED3; doanh thu
+        div(style='height: 300px; background-color: #f8f9fa; border-radius: 5px; display: flex; align-items: center; justify-content: center; margin-top: 15px;')
+          p Bi&#x1EC3;u &dstrok;&#x1ED3; doanh thu s&#x1EBD; &dstrok;&#x1B0;&#x1EE3;c hi&#x1EC3;n th&#x1ECB; t&#x1EA1;i &dstrok;&acirc;y
+    // Settings Page
+    #settings.page
+      .page-title
+        h2 C&agrave;i &dstrok;&#x1EB7;t h&#x1EC7; th&#x1ED1;ng
+      .form-container
+        h3 C&agrave;i &dstrok;&#x1EB7;t chung
+        .form-group
+          label(for='storeName') T&ecirc;n c&#x1EED;a h&agrave;ng
+          input#storeName.form-control(type='text' value='PhoneStore')
+        .form-row
+          .form-group
+            label(for='storeEmail') Email c&#x1EED;a h&agrave;ng
+            input#storeEmail.form-control(type='email' value='contact@phonestore.com')
+          .form-group
+            label(for='storePhone') S&#x1ED1; &dstrok;i&#x1EC7;n tho&#x1EA1;i
+            input#storePhone.form-control(type='text' value='1900 1234')
+        .form-group
+          label(for='storeAddress') &Dstrok;&#x1ECB;a ch&#x1EC9;
+          input#storeAddress.form-control(type='text' value='123 Nguyễn Trãi, Hà Nội')
+        button.btn.btn-primary L&#x1B0;u thay &dstrok;&#x1ED5;i
+      .form-container
+        h3 C&agrave;i &dstrok;&#x1EB7;t t&agrave;i kho&#x1EA3;n
+        .form-group
+          label(for='userName') T&ecirc;n &dstrok;&abreve;ng nh&#x1EAD;p
+          input#userName.form-control(type='text' value='admin')
+        .form-group
+          label(for='userEmail') Email
+          input#userEmail.form-control(type='email' value='admin@phonestore.com')
+        .form-group
+          label(for='userPassword') M&#x1EAD;t kh&#x1EA9;u m&#x1EDB;i
+          input#userPassword.form-control(type='password' placeholder='Nhập mật khẩu mới')
+        .form-group
+          label(for='confirmPassword') X&aacute;c nh&#x1EAD;n m&#x1EAD;t kh&#x1EA9;u
+          input#confirmPassword.form-control(type='password' placeholder='Xác nhận mật khẩu mới')
+        button.btn.btn-primary C&#x1EAD;p nh&#x1EAD;t t&agrave;i kho&#x1EA3;n
+// Add Product Modal
+#addProductModal.modal
+  .modal-content
+    .modal-header
+      h3 Th&ecirc;m s&#x1EA3;n ph&#x1EA9;m m&#x1EDB;i
+      button.close-btn &times;
+    .modal-body
+      .form-group
+        label(for='productName') T&ecirc;n s&#x1EA3;n ph&#x1EA9;m
+        input#productName.form-control(type='text' placeholder='Nhập tên sản phẩm')
+      .form-group
+        label(for='productCategory') Danh m&#x1EE5;c
+        select#productCategory.form-control
+          option(value='') Ch&#x1ECD;n danh m&#x1EE5;c
+          option(value='apple') Apple
+          option(value='samsung') Samsung
+          option(value='xiaomi') Xiaomi
+          option(value='oppo') Oppo
+      .form-row
+        .form-group
+          label(for='productPrice') Gi&aacute;
+          input#productPrice.form-control(type='number' placeholder='Nhập giá')
+        .form-group
+          label(for='productStock') S&#x1ED1; l&#x1B0;&#x1EE3;ng
+          input#productStock.form-control(type='number' placeholder='Nhập số lượng')
+      .form-group
+        label(for='productDescription') M&ocirc; t&#x1EA3;
+        textarea#productDescription.form-control(rows='3' placeholder='Nhập mô tả sản phẩm')
+    .modal-footer
+      button.btn.btn-danger.close-modal H&#x1EE7;y
+      button#saveProductBtn.btn.btn-primary L&#x1B0;u s&#x1EA3;n ph&#x1EA9;m
+// Add Employee Modal
+#addEmployeeModal.modal
+  .modal-content
+    .modal-header
+      h3 Th&ecirc;m nh&acirc;n vi&ecirc;n m&#x1EDB;i
+      button.close-btn &times;
+    .modal-body
+      .form-group
+        label(for='employeeName') H&#x1ECD; t&ecirc;n
+        input#employeeName.form-control(type='text' placeholder='Nhập họ tên')
+      .form-group
+        label(for='employeeEmail') Email
+        input#employeeEmail.form-control(type='email' placeholder='Nhập email')
+      .form-row
+        .form-group
+          label(for='employeePhone') S&#x1ED1; &dstrok;i&#x1EC7;n tho&#x1EA1;i
+          input#employeePhone.form-control(type='text' placeholder='Nhập số điện thoại')
+        .form-group
+          label(for='employeePosition') Ch&#x1EE9;c v&#x1EE5;
+          select#employeePosition.form-control
+            option(value='') Ch&#x1ECD;n ch&#x1EE9;c v&#x1EE5;
+            option(value='nhan_vien_ban_hang') Nh&acirc;n vi&ecirc;n b&aacute;n h&agrave;ng
+            option(value='quan_ly_kho') Qu&#x1EA3;n l&yacute; kho
+            option(value='quan_ly_cua_hang') Qu&#x1EA3;n l&yacute; c&#x1EED;a h&agrave;ng
+            option(value='ky_thuat_vien') K&#x1EF9; thu&#x1EAD;t vi&ecirc;n
+      .form-group
+        label(for='employeeAddress') &Dstrok;&#x1ECB;a ch&#x1EC9;
+        input#employeeAddress.form-control(type='text' placeholder='Nhập địa chỉ')
+    .modal-footer
+      button.btn.btn-danger.close-modal H&#x1EE7;y
+      button#saveEmployeeBtn.btn.btn-primary L&#x1B0;u nh&acirc;n vi&ecirc;n
+//- script(src='data/sample-data.js')
+script(src='/public/admin/scripts/products.js')
+script(src='/public/admin/scripts/app.js')
+script(src='/public/admin/scripts/orders.js')
+//- script(src='/public/admin/scripts/customers.js')
+script(src='/public/admin/scripts/employees.js')
+script(src='/public/admin/scripts/reports.js')

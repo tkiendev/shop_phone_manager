@@ -1,0 +1,51 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title &Dstrok;&abreve;ng nh&#x1EAD;p - C&#x1EED;a h&agrave;ng &dstrok;i&#x1EC7;n tho&#x1EA1;i
+  link(rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css')
+  link(rel='stylesheet' href='/public/admin/styles/auth.css')
+.auth-container
+  .auth-left
+    h1
+      i.fas.fa-mobile-alt
+      |  C&#x1EEC;A H&Agrave;NG &Dstrok;I&#x1EC6;N THO&#x1EA0;I
+    p
+      | H&#x1EC7; th&#x1ED1;ng qu&#x1EA3;n l&yacute; c&#x1EED;a h&agrave;ng &dstrok;i&#x1EC7;n tho&#x1EA1;i to&agrave;n di&#x1EC7;n. Qu&#x1EA3;n l&yacute; s&#x1EA3;n ph&#x1EA9;m, &dstrok;&#x1A1;n h&agrave;ng, kh&aacute;ch h&agrave;ng v&agrave; nh&acirc;n vi&ecirc;n m&#x1ED9;t c&aacute;ch hi&#x1EC7;u qu&#x1EA3;.
+  .auth-right
+    // Login Form
+    #login-form.auth-form
+      h2 &Dstrok;&abreve;ng nh&#x1EAD;p
+      .form-group
+        label(for='login-email') Email
+        input#login-email.form-control(type='email' placeholder='Nhập email của bạn')
+      .form-group
+        label(for='login-password') M&#x1EAD;t kh&#x1EA9;u
+        input#login-password.form-control(type='password' placeholder='Nhập mật khẩu')
+      button#login-btn.btn.btn-primary
+        i.fas.fa-sign-in-alt
+        |  &Dstrok;&abreve;ng nh&#x1EAD;p
+      .auth-switch
+        | Ch&#x1B0;a c&oacute; t&agrave;i kho&#x1EA3;n? 
+        a#show-register(href='#') &Dstrok;&abreve;ng k&yacute; ngay
+    // Register Form
+    #register-form.auth-form(style='display: none;')
+      h2 &Dstrok;&abreve;ng k&yacute;
+      .form-group
+        label(for='register-name') H&#x1ECD; t&ecirc;n
+        input#register-name.form-control(type='text' placeholder='Nhập họ tên của bạn')
+      .form-group
+        label(for='register-email') Email
+        input#register-email.form-control(type='email' placeholder='Nhập email của bạn')
+      .form-group
+        label(for='register-password') M&#x1EAD;t kh&#x1EA9;u
+        input#register-password.form-control(type='password' placeholder='Nhập mật khẩu')
+      .form-group
+        label(for='register-confirm-password') X&aacute;c nh&#x1EAD;n m&#x1EAD;t kh&#x1EA9;u
+        input#register-confirm-password.form-control(type='password' placeholder='Nhập lại mật khẩu')
+      button#register-btn.btn.btn-primary
+        i.fas.fa-user-plus
+        |  &Dstrok;&abreve;ng k&yacute;
+      .auth-switch
+        | &Dstrok;&atilde; c&oacute; t&agrave;i kho&#x1EA3;n? 
+        a#show-login(href='#') &Dstrok;&abreve;ng nh&#x1EAD;p ngay
